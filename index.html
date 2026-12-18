@@ -1,602 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sufian Hamza | Backend Developer</title>
-    <meta name="description" content="Portfolio website of Sufian Hamza, a backend developer focused on scalable APIs, secure systems, and high-performance web services." />
+    <title>Sufian Hamza | Backend Engineer and Flood Data</title>
+    <meta name="description" content="Sufian Hamza is a backend engineer in Accra, Ghana. He builds APIs with NestJS and Django and works on flood and hazard data at NADMO." />
     <meta name="author" content="Sufian Hamza" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#EEF1EE" />
     <link rel="canonical" href="https://sufianhamza.netlify.app/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sufian Hamza | Backend Developer" />
-    <meta property="og:description" content="Backend developer portfolio showcasing projects, certifications, and technical writing." />
+    <meta property="og:title" content="Sufian Hamza | Backend Engineer and Flood Data" />
+    <meta property="og:description" content="Backend engineer in Accra. APIs, data systems, and flood-risk mapping for NADMO." />
     <meta property="og:url" content="https://sufianhamza.netlify.app/" />
     <meta property="og:image" content="https://sufianhamza.netlify.app/assets/project-4.png" />
-    <meta property="og:image:alt" content="Project preview from Sufian Hamza portfolio" />
-
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sufian Hamza | Backend Developer" />
-    <meta name="twitter:description" content="Backend developer portfolio showcasing projects, certifications, and technical writing." />
-    <meta name="twitter:image" content="https://sufianhamza.netlify.app/assets/project-4.png" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (t !== "dark" && t !== "light") {
+                t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
 </head>
-
 <body>
-    <nav id="desktop-nav">
-        <div class="logo">Sufian Hamza | Backend Developer</div>
-        <div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#work-history">Work</a></li>
-                <li><a href="#experience">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <nav id="hamburger-nav">
-        <div class="logo">Sufian Hamza | Backend Developer</div>
-        <div class="hamburger-menu">
-            <button class="hamburger-icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="menu-links">
-                <li><a href="#about" onclick="toggleMenu()">About</a></li>
-                <li><a href="#work-history" onclick="toggleMenu()">Work</a></li>
-                <li><a href="#experience" onclick="toggleMenu()">Skills</a></li>
-                <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <button id="dark-mode-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
-    <section id="profile">
-        <div class="section__text">
-            <p class="section__text__p1">Hello, I'm</p>
-            <h1 class="title glow-text">Sufian Hamza</h1>
-            <p class="section__text__p2">Backend Software Engineer | Hydrometeorological Data &amp; GIS</p>
-            <div class="btn-container">
-                <button class="btn btn-color-2" onclick="window.open('./assets/Hamza_Sufian_CV_2026.pdf')">
-                    Download CV
-                </button>
-                <button class="btn btn-color-1" onclick="location.href='./#contact'">
-                    Contact Info
-                </button>
-            </div>
-            <div id="socials-container">
-                <a href="https://www.linkedin.com/in/hamza-sufian-4b1200106?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BFi2xtFT2TN6ev2rzOmdROA%3D%3D"
-                    target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
-                    <img loading="eager" decoding="async" fetchpriority="high" src="./assets/linkedin.png" alt="My LinkedIn profile" class="icon" />
-                </a>
-                <a href="https://github.com/zee-ham-su" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile">
-                    <img loading="eager" decoding="async" fetchpriority="high" src="./assets/github.png" alt="My Github profile" class="icon" />
-                </a>
-            </div>
-        </div>
-    </section>
-    <section id="about">
-        <p class="section__text__p1">Get To Know More</p>
-        <h1 class="title">About Me</h1>
-        <div class="section-container">
-            <div class="about-details-container">
-                <div class="about-containers">
-                    <div class="details-container">
-                        <img loading="lazy" decoding="async" src="./assets/experience.png" alt="Experience icon" class="icon" />
-                        <h3>Experience</h3>
-                        <p>Backend Development<br />Since 2023</p>
-                    </div>
-                    <div class="details-container">
-                        <img loading="lazy" decoding="async" src="./assets/education.png" alt="Education icon" class="icon" />
-                        <h3>Education</h3>
-                        <p>B.Sc. Construction Technology &amp; Management<br />KNUST</p>
-                    </div>
-                </div>
-                <div class="text-container">
-                    <p>Hey there! I'm a backend software engineer from Ghana with a background in construction technology. I build APIs and database-driven systems with NestJS, TypeScript, Django, and PostgreSQL, and I currently work on Forj, a dating and social platform. At NADMO's Hydrometeorological Department I work on the data side of disaster risk: collecting and validating field data, mapping flood-prone areas with GIS, and supporting early-warning and flood-mapping products. I like solving real-world problems and learning new things.</p>
-                </div>
-            </div>
-        </div>
-        <a href="#experience" class="arrow" aria-label="Go to Experience section">
-            <img loading="lazy" decoding="async" src="./assets/arrow.png" alt="Arrow icon" class="icon" />
-        </a>
-    </section>
-    <section id="work-history">
-        <p class="section__text__p1">Where I've Worked</p>
-        <h1 class="title">Work History</h1>
-        <div class="experience-details-container">
-            <div class="work-list">
-            <div class="details-container work-item">
-                <h3 class="work-role">Hydrometeorological Department &ndash; Data &amp; GIS</h3>
-                <p class="work-org">NADMO (ACDCO) &middot; Feb 2025 &ndash; Present</p>
-                <ul class="work-points"><li>Collect, validate, and analyse hydrometeorological and disaster-risk data for operational reporting.</li><li>Map flood-prone areas, storm drains, river bodies, and retention basins with GIS across districts and municipalities.</li><li>Run digital field-data workflows with KoboToolbox, Google Forms, and QGIS.</li><li>Contribute to flood-mapping products, including COS-2 / International Charter activities, and technical inputs to early-warning systems.</li></ul>
-            </div>
-            <div class="details-container work-item">
-                <h3 class="work-role">Backend Developer (Part-time)</h3>
-                <p class="work-org">Forj Online &middot; Dec 2025 &ndash; Present</p>
-                <ul class="work-points"><li>Build and maintain NestJS, TypeORM, PostgreSQL, and Redis services.</li><li>Develop APIs for authentication, profiles, and messaging, plus real-time messaging and call features over WebSockets.</li><li>Write tests, manage database changes, and work through code-reviewed feature branches.</li></ul>
-            </div>
-            <div class="details-container work-item">
-                <h3 class="work-role">Backend Developer (Remote)</h3>
-                <p class="work-org">Strategic Structures Inc. &middot; Oct 2024 &ndash; 2025</p>
-                <ul class="work-points"><li>Built Django, PostgreSQL, Redis, and Celery services for asynchronous task processing.</li><li>Designed RESTful APIs and automated CI/CD with GitHub Actions.</li></ul>
-            </div>
-            <div class="details-container work-item">
-                <h3 class="work-role">Backend Developer Intern (Remote)</h3>
-                <p class="work-org">HNG Internship &middot; Jun 2024 &ndash; Aug 2024</p>
-                <ul class="work-points"><li>Built game-room joining via links, avatar selection, card validation, and notification controls, with tests.</li></ul>
-            </div>
-            <div class="details-container work-item">
-                <h3 class="work-role">Truss Engineer</h3>
-                <p class="work-org">K.K. Peprah Roofing Co. Ltd. &middot; Jun 2018 &ndash; May 2023</p>
-                <ul class="work-points"><li>Prepared truss design drawings, cost estimates, and documentation, and led on-site installation.</li></ul>
-            </div>
-            </div>
-        </div>
-    </section>
-    <section id="experience">
-        <p class="section__text__p1">Explore My</p>
-        <h1 class="title">Skills</h1>
-        <div class="experience-details-container">
-            <div class="about-containers">
-                <div class="details-container">
-                    <h2 class="experience-sub-title">Backend Engineering</h2>
-                    <div class="article-container">
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>TypeScript</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Node.js</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>NestJS</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Express.js</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Python</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Django</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Flask</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>REST APIs</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>WebSockets</h3>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <div class="details-container">
-                    <h2 class="experience-sub-title">Databases & Infrastructure</h2>
-                    <div class="article-container">
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>PostgreSQL</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>MongoDB</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>MySQL</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Redis</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Celery</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Bull Queue</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>TypeORM</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Prisma</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Docker</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>GitHub Actions (CI/CD)</h3>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <div class="details-container">
-                    <h2 class="experience-sub-title">GIS, Hazard & Field Data</h2>
-                    <div class="article-container">
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>QGIS</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Flood mapping</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>HEC-HMS</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>HEC-RAS (2D)</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>KoboToolbox</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Hydromet &amp; disaster-risk data</h3>
-                            </div>
-                        </article>
-                        <article>
-                            <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="icon" />
-                            <div>
-                                <h3>Data cleaning &amp; validation</h3>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <a href="#projects" class="arrow" aria-label="Go to Projects section">
-            <img loading="lazy" decoding="async" src="./assets/arrow.png" alt="Arrow icon" class="icon" />
-        </a>
-    </section>
-    <section id="projects">
-        <p class="section__text__p1">Browse My Work</p>
-        <h1 class="title">Projects</h1>
-        <div id="project-filter">
-            <input type="text" id="searchBar" placeholder="Search projects...">
-        </div>
-        <div class="experience-details-container">
-            <div class="about-containers">
-                <div class="details-container color-container featured-project">
-                    <span class="project-badge">Featured</span>
-                    <h2 class="experience-sub-title project-title">Forj: Dating &amp; Social App</h2>
-                    <p class="project-desc">Backend for authentication, user profiles, messaging, and real-time communication and calls, built on WebSockets with third-party integrations, validation, and automated tests. Source is private.</p>
-                    <p class="project-tags">NestJS &middot; TypeORM &middot; PostgreSQL &middot; Redis &middot; WebSockets</p>
-                    <div class="btn-container"></div>
-                </div>
-                <div class="details-container color-container featured-project">
-                    <span class="project-badge">Featured</span>
-                    <h2 class="experience-sub-title project-title">NADMO Building Hazard Screening Model</h2>
-                    <p class="project-desc">Excel-based decision-support tool for screening hazardous buildings: weighted multi-criteria scoring (0&ndash;100), severity classification with emergency override, an auto-ranked priority register, dashboard KPIs, and GIS export for QGIS mapping.</p>
-                    <p class="project-tags">Excel &middot; QGIS &middot; Decision support</p>
-                    <div class="btn-container"></div>
-                </div>
-                <div class="details-container color-container featured-project">
-                    <span class="project-badge">Featured</span>
-                    <h2 class="experience-sub-title project-title">Odaw Basin Flood Modelling</h2>
-                    <p class="project-desc">Workshop capstone: calibrated an HEC-HMS rainfall-runoff model of the Odaw basin (NSE 0.82, PBIAS +2.8% on a course dataset), tested a retention basin against the 10-year storm, and mapped the flood with HEC-RAS 2D.</p>
-                    <p class="project-tags">HEC-HMS &middot; HEC-RAS 2D &middot; GIS</p>
-                    <div class="btn-container"></div>
-                </div>
-                <div class="details-container color-container">
-                    <div class="article-container">
-                        <img loading="lazy" decoding="async" src="./assets/project-4.png" alt="Project 4" class="project-img" fetchpriority="low" />
-                    </div>
-                    <h2 class="experience-sub-title project-title">Project Nexus</h2>
-                    <div class="btn-container">
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://github.com/zee-ham-su/Project-Nexus'">
-                            Github
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://sankofa-flix.vercel.app/'">
-                            Live Demo
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://flick-nexus-finder-7b5f0047c57a.herokuapp.com/api/docs/'">
-                            Swagger Docs
-                        </button>
-                    </div>
-                </div>
-                <div class="details-container color-container">
-                    <div class="article-container">
-                        <img loading="lazy" decoding="async" src="./assets/project-5.png" alt="Project 5" class="project-img" fetchpriority="low" />
-                    </div>
-                    <h2 class="experience-sub-title project-title">Resolve (E-Vote) Backend</h2>
-                    <div class="btn-container">
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://github.com/hngprojects/E-Vote-BE'">
-                            Github
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://resolve.vote/'">
-                            Live Demo
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://api.staging.resolve.vote/api/docs#/'">
-                            Swagger Docs
-                        </button>
-                    </div>
-                </div>
-                <div class="details-container color-container">
-                    <div class="article-container">
-                        <img loading="lazy" decoding="async" src="./assets/project-6.png" alt="Project 6" class="project-img" fetchpriority="low" />
-                    </div>
-                    <h2 class="experience-sub-title project-title">School Management System</h2>
-                    <div class="btn-container">
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://github.com/myssinc/SMS'">
-                            Github
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='http://143.110.220.72/login'">
-                            Live Demo
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='http://143.110.220.72/swagger/'">
-                            Swagger Docs
-                        </button>
-                    </div>
-                </div>
-                <div class="details-container color-container">
-                    <div class="article-container">
-                        <img loading="lazy" decoding="async" src="./assets/project-1.png" alt="Project 1" class="project-img" fetchpriority="low" />
-                    </div>
-                    <h2 class="experience-sub-title project-title">AirBnB_clone_v3</h2>
-                    <div class="btn-container">
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://github.com/zee-ham-su/AirBnB_clone_v3.git'">
-                            Github
-                        </button>
-                    </div>
-                </div>
-                <div class="details-container color-container">
-                    <div class="article-container">
-                        <img loading="lazy" decoding="async" src="./assets/project-2.png" alt="Project 2" class="project-img" fetchpriority="low" />
-                    </div>
-                    <h2 class="experience-sub-title project-title">Community Connect</h2>
-                    <div class="btn-container">
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://github.com/zee-ham-su/comconn'">
-                            Github
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://youtu.be/AJQCdvx_MZY'">
-                            Live Demo
-                        </button>
-                    </div>
-                </div>
-                <div class="details-container color-container">
-                    <div class="article-container">
-                        <img loading="lazy" decoding="async" src="./assets/project-3.png" alt="Project 3" class="project-img" fetchpriority="low" />
-                    </div>
-                    <h2 class="experience-sub-title project-title">E-commerce Apis development</h2>
-                    <div class="btn-container">
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://github.com/zee-ham-su/EThread'">
-                            Github
-                        </button>
-                        <button class="btn btn-color-2 project-btn"
-                            onclick="location.href='https://youtu.be/S31Y5nQ3_Ek'">
-                            Live Demo
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <a href="#contact" class="arrow" aria-label="Go to Contact form section">
-            <img loading="lazy" decoding="async" src="./assets/arrow.png" alt="Arrow icon" class="icon" />
-        </a>
-    </section>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+        <a class="bar-name" href="#top">Sufian Hamza</a>
+        <nav aria-label="Primary">
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#training">Training</a>
+            <a href="#writing">Writing</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme" type="button" aria-pressed="false">Dark mode</button>
+    </header>
 
-    <section id="certifications">
-        <p class="section__text__p1">My Achievements</p>
-        <h1 class="title">Certifications</h1>
-        <div class="certifications-container">
-            <div class="certification">
-                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
-                <h2>Climate Data, Hydrological Modelling &amp; Early Warning Systems</h2>
-                <p>PERIPERI U &amp; AUDA-NEPAD Water Centres of Excellence &middot; Oct 2026</p>
+    <main id="main">
+        <section id="top" class="hero">
+            <div class="hero-text">
+                <h1>Sufian Hamza</h1>
+                <p class="lede">Backend engineer in Accra. I build APIs and data systems, and I map flood risk for Ghana's National Disaster Management Organisation (NADMO).</p>
+                <div class="actions">
+                    <a class="btn btn-solid" href="./assets/Hamza_Sufian_CV_2026.pdf">Download CV</a>
+                    <a class="btn btn-line" href="mailto:hamzasufian2014@gmail.com">Email me</a>
+                </div>
             </div>
-            <div class="certification">
-                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
-                <h2>Project Manager Training: International Charter Space &amp; Major Disasters</h2>
-                <p>ESA / UAEFSA &middot; Aug 2026</p>
+            <div class="hero-map">
+                <canvas id="terrain" role="img" aria-label="Contour map of an invented river valley. Water fills the low ground as the flood level rises."></canvas>
+                <div class="map-control">
+                    <label for="level">Flood level</label>
+                    <input id="level" type="range" min="0" max="8" step="0.1" value="2.5" />
+                    <output id="level-out" for="level">+2.5 m</output>
+                    <p class="map-note">Invented terrain, 1 m contours. Drag to flood it.</p>
+                </div>
             </div>
-            <div class="certification">
-                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
-                <h2>GIS Data Science &amp; Flood Modelling</h2>
-                <p>NADMO &amp; Ghana Statistical Service</p>
-            </div>
-            <div class="certification">
-                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
-                <h2>AI for Developers I &amp; II</h2>
-                <p>ALX Africa &middot; 2025</p>
-            </div>
-            <div class="certification">
-                <a href="./assets/86-prodev-backend-certificate-hamza-sufian.png" download>
-                    <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="Backend Development Certificate" class="certification-img" />
-                </a>
-                <h2>PRODEV Backend Development Certificate</h2>
-                <p>Issued by ALX (African Leadership Experience)</p>
-                <a href="./assets/86-prodev-backend-certificate-hamza-sufian.png" download class="btn btn-color-2">Download Certificate</a>
-            </div>
-            <div class="certification">
-                <a href="./assets/17-short-specializations-certificate-hamza-sufian.png" download>
-                    <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="Short Specializations Certificate" class="certification-img" />
-                </a>
-                <h2>Short Specializations Certificate</h2>
-                <p>Issued by ALX (African Leadership Experience)</p>
-                <a href="./assets/17-short-specializations-certificate-hamza-sufian.png" download class="btn btn-color-2">Download Certificate</a>
-            </div>
-            <div class="certification">
-                <a href="./assets/HNG Internship 11_Hamza Sufian _certificate.pdf" download>
-                    <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="HNG Internship 11 Certificate" class="certification-img" />
-                </a>
-                <h2>HNG Internship 11 Finalist</h2>
-                <p>Issued by HNG Internship</p>
-                <a href="./assets/HNG Internship 11_Hamza Sufian _certificate.pdf" download class="btn btn-color-2">Download Certificate</a>
-            </div>
-            <div class="certification">
-                <a href="./assets/HNG Internship 12_Hamza SUFIAN_certificate.pdf" download>
-                    <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="HNG Internship 12 Certificate" class="certification-img" />
-                </a>
-                <h2>HNG Internship 12 Finalist</h2>
-                <p>Issued by HNG Internship</p>
-                <a href="./assets/HNG Internship 12_Hamza SUFIAN_certificate.pdf" download class="btn btn-color-2">Download Certificate</a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="blog">
-        <p class="section__text__p1">Insights & Tutorials</p>
-        <h1 class="title">Blog</h1>
-        <div class="blog-container">
-            <div class="blog-post">
-                <h2>Understanding Redis Caching</h2>
-                <p>Learn how to use Redis to optimize your backend applications for speed and scalability.</p>
-                <button class="btn btn-color-2" onclick="location.href='blog/redis-caching.html'">Read More</button>
+        <section id="about" class="block">
+            <h2>About</h2>
+            <div class="block-body">
+                <p class="intro">I trained as a construction technologist (BSc, KNUST) and spent five years as a truss engineer before moving into software through ALX Africa in 2023. Today my time splits between two kinds of work.</p>
+                <dl class="pair">
+                    <div>
+                        <dt>Backend</dt>
+                        <dd>Part-time backend developer at Forj since December 2025, working in NestJS, TypeORM, PostgreSQL, and Redis, with real-time messaging and calls over WebSockets. Before that, Django and Celery services at Strategic Structures.</dd>
+                    </div>
+                    <div>
+                        <dt>Hazard data</dt>
+                        <dd>Data and GIS at NADMO's Hydrometeorological Department since February 2025. I collect and validate field data, map flood-prone areas in QGIS, and support early-warning and flood-mapping products, including COS-2 International Charter work.</dd>
+                    </div>
+                </dl>
             </div>
-            <div class="blog-post">
-                <h2>JWT Authentication Best Practices</h2>
-                <p>Explore the best practices for implementing secure JWT authentication in your applications.</p>
-                <button class="btn btn-color-2" onclick="location.href='https://medium.com/@hamzasufian2014/jwt-authentication-best-practices-a-guide-for-secure-web-applications-798b7a36f023'">Read More</button>
-            </div>
-            <div class="blog-post">
-                <h2>Overcoming Payment Integration Challenges in E-commerce Backend Development</h2>
-                <p>Explore the common challenges faced during payment integration and how to overcome them effectively.</p>
-                <button class="btn btn-color-2" onclick="location.href='https://medium.com/@hamzasufian2014/overcoming-payment-integration-challenges-in-e-commerce-backend-development-c4e9971b0be3?source=your_stories_page--------------------------------------------'">Read More</button>
-            </div>
-            <div class="blog-post">
-                <h2>Servers, Databases, and Firewalls: Oh My!</h2>
-                <p>Dive into the complexities of backend infrastructure and learn how to manage servers, databases, and firewalls effectively.</p>
-                <button class="btn btn-color-2" onclick="location.href='https://medium.com/@hamzasufian2014/servers-databases-and-firewalls-oh-my-cc094ef1f914?source=your_stories_page--------------------------------------------'">Read More</button>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact">
-        <p class="section__text__p1">Reach Out</p>
-        <h1 class="title">Contact Form</h1>
-        <form id="contact-form" action="https://formspree.io/f/mjkwwynp" method="POST">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
+        <section id="work" class="block">
+            <h2>Work</h2>
+            <div class="block-body">
+                <ul class="ledger">
+                    <li>
+                        <div class="ledger-main">
+                            <h3>Forj</h3>
+                            <p>Backend for a dating and social app: authentication, profiles, messaging, and real-time communication and calls, with third-party integrations and automated tests.</p>
+                            <p class="stack">NestJS, TypeORM, PostgreSQL, Redis, WebSockets</p>
+                        </div>
+                        <p class="ledger-links">Source is private</p>
+                    </li>
+                    <li>
+                        <div class="ledger-main">
+                            <h3>NADMO building hazard screening model</h3>
+                            <p>An Excel decision-support tool for screening hazardous buildings. Weighted multi-criteria scoring from 0 to 100, severity classes with an emergency override, an auto-ranked priority register, dashboard KPIs, and GIS export for QGIS mapping.</p>
+                            <p class="stack">Excel, QGIS</p>
+                        </div>
+                        <p class="ledger-links">Internal tool</p>
+                    </li>
+                    <li>
+                        <div class="ledger-main">
+                            <h3>Odaw basin flood modelling</h3>
+                            <p>Workshop capstone. I calibrated an HEC-HMS rainfall-runoff model of the Odaw basin (NSE 0.82, PBIAS +2.8% on a course dataset), tested a retention basin against the 10-year storm, and mapped the flood with HEC-RAS 2D.</p>
+                            <p class="stack">HEC-HMS, HEC-RAS 2D, GIS</p>
+                        </div>
+                        <p class="ledger-links">Coursework</p>
+                    </li>
+                </ul>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-
-            <button type="submit" class="btn btn-color-1">Send</button>
-        </form>
-    </section>
-    <section id="contact-info">
-        <p class="section__text__p1">Get in Touch</p>
-        <h1 class="title">Contact Me</h1>
-        <div class="contact-info-upper-container">
-            <div class="contact-info-container">
-                <img loading="lazy" decoding="async" src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
-                <p><a href="mailto:hamzasufian2014@gmail.com">hamzasufian2014@gmail.com</a><br /><a href="mailto:hsufiian@yahoo.com">hsufiian@yahoo.com</a></p>
-            </div>
-            <div class="contact-info-container">
-                <img loading="lazy" decoding="async" src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon" />
-                <p><a href="https://www.linkedin.com/in/hamza-sufian-4b1200106/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-            </div>
-        </div>
-    </section>
-    <footer>
-        <nav>
-            <div class="nav-links-container">
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#work-history">Work</a></li>
-                <li><a href="#experience">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                <h3 class="sub">Earlier projects</h3>
+                <ul class="minis">
+                    <li>
+                        <img loading="lazy" decoding="async" src="./assets/project-5.png" alt="" />
+                        <div>
+                            <h4>Resolve (E-Vote) backend</h4>
+                            <p>Election creation and management with Bull queues and JWT.</p>
+                            <p class="links"><a href="https://github.com/hngprojects/E-Vote-BE">Code</a> <a href="https://resolve.vote/">Live site</a> <a href="https://api.staging.resolve.vote/api/docs#/">API docs</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <img loading="lazy" decoding="async" src="./assets/project-4.png" alt="" />
+                        <div>
+                            <h4>Project Nexus</h4>
+                            <p>A movie discovery API with Swagger docs.</p>
+                            <p class="links"><a href="https://github.com/zee-ham-su/Project-Nexus">Code</a> <a href="https://sankofa-flix.vercel.app/">Live site</a> <a href="https://flick-nexus-finder-7b5f0047c57a.herokuapp.com/api/docs/">API docs</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <img loading="lazy" decoding="async" src="./assets/project-6.png" alt="" />
+                        <div>
+                            <h4>School Management System</h4>
+                            <p>A school administration platform built with a team.</p>
+                            <p class="links"><a href="https://github.com/myssinc/SMS">Code</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <img loading="lazy" decoding="async" src="./assets/project-3.png" alt="" />
+                        <div>
+                            <h4>E-commerce APIs</h4>
+                            <p>Registration, product catalogue, and order processing with Express and MongoDB.</p>
+                            <p class="links"><a href="https://github.com/zee-ham-su/EThread">Code</a> <a href="https://youtu.be/S31Y5nQ3_Ek">Demo video</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <img loading="lazy" decoding="async" src="./assets/project-2.png" alt="" />
+                        <div>
+                            <h4>Community Connect</h4>
+                            <p>A community platform built as a team project.</p>
+                            <p class="links"><a href="https://github.com/zee-ham-su/comconn">Code</a> <a href="https://youtu.be/AJQCdvx_MZY">Demo video</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <img loading="lazy" decoding="async" src="./assets/project-1.png" alt="" />
+                        <div>
+                            <h4>Airbnb clone</h4>
+                            <p>Flask and SQL app with authentication, listings, and bookings.</p>
+                            <p class="links"><a href="https://github.com/zee-ham-su/AirBnB_clone_v3">Code</a></p>
+                        </div>
+                    </li>
                 </ul>
             </div>
-        </nav>
-        <p>Copyright &#169; 2026 Sufian Hamza. All Rights Reserved.</p>
+        </section>
+
+        <section id="skills" class="block">
+            <h2>Skills</h2>
+            <div class="block-body">
+                <dl class="skills">
+                    <div><dt>Backend</dt><dd>TypeScript, Node.js, NestJS, Express.js, Python, Django, Flask, REST APIs, WebSockets</dd></div>
+                    <div><dt>Data and infrastructure</dt><dd>PostgreSQL, MongoDB, MySQL, Redis, Celery, Bull Queue, TypeORM, Prisma, Docker, GitHub Actions</dd></div>
+                    <div><dt>GIS and field data</dt><dd>QGIS, HEC-HMS, HEC-RAS 2D, flood mapping, KoboToolbox, hydrometeorological data, data cleaning and validation</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="training" class="block">
+            <h2>Training</h2>
+            <div class="block-body">
+                <ul class="plain">
+                    <li><span>Climate Data, Hydrological Modelling and Early Warning Systems</span><span class="meta">PERIPERI U and AUDA-NEPAD Water Centres of Excellence, Oct 2026</span></li>
+                    <li><span>Project Manager Training, International Charter Space and Major Disasters</span><span class="meta">ESA and UAEFSA, Aug 2026</span></li>
+                    <li><span>GIS Data Science and Flood Modelling</span><span class="meta">NADMO and Ghana Statistical Service</span></li>
+                    <li><span>AI for Developers I and II</span><span class="meta">ALX Africa, 2025</span></li>
+                    <li><span>ALX ProDev Backend</span><span class="meta">ALX Africa, 2024 to 2025. <a href="./assets/86-prodev-backend-certificate-hamza-sufian.png" download>Certificate</a></span></li>
+                    <li><span>Software Engineering, Backend Specialization</span><span class="meta">ALX Africa, 2023 to 2024. <a href="./assets/17-short-specializations-certificate-hamza-sufian.png" download>Certificate</a></span></li>
+                    <li><span>HNG Internship 11, finalist</span><span class="meta"><a href="./assets/HNG Internship 11_Hamza Sufian _certificate.pdf" download>Certificate</a></span></li>
+                    <li><span>HNG Internship 12, finalist</span><span class="meta"><a href="./assets/HNG Internship 12_Hamza SUFIAN_certificate.pdf" download>Certificate</a></span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="writing" class="block">
+            <h2>Writing</h2>
+            <div class="block-body">
+                <ul class="plain posts">
+                    <li><a href="blog/redis-caching.html">Understanding Redis caching</a><span class="meta">How Redis speeds up backend applications.</span></li>
+                    <li><a href="https://medium.com/@hamzasufian2014/jwt-authentication-best-practices-a-guide-for-secure-web-applications-798b7a36f023">JWT authentication best practices</a><span class="meta">Secure JWT use in web applications.</span></li>
+                    <li><a href="https://medium.com/@hamzasufian2014/overcoming-payment-integration-challenges-in-e-commerce-backend-development-c4e9971b0be3">Overcoming payment integration challenges in e-commerce backends</a><span class="meta">Common problems and how to handle them.</span></li>
+                    <li><a href="https://medium.com/@hamzasufian2014/servers-databases-and-firewalls-oh-my-cc094ef1f914">Servers, databases, and firewalls</a><span class="meta">Managing backend infrastructure.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="block">
+            <h2>Contact</h2>
+            <div class="block-body contact">
+                <div>
+                    <p class="intro">Email is fastest. I'm open to backend roles and to hazard-data and GIS work.</p>
+                    <ul class="plain">
+                        <li><a href="mailto:hamzasufian2014@gmail.com">hamzasufian2014@gmail.com</a></li>
+                        <li><a href="mailto:hsufiian@yahoo.com">hsufiian@yahoo.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/hamza-sufian-4b1200106/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                        <li><a href="https://github.com/zee-ham-su" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    </ul>
+                </div>
+                <form id="contact-form" action="https://formspree.io/f/mjkwwynp" method="POST">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required />
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required />
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-solid">Send message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <p>&copy; 2026 Sufian Hamza</p>
+        <a href="#top">Back to top</a>
     </footer>
-    <!-- Scroll to Top Button -->
-    <button id="scrollToTop" type="button" title="Go to top" aria-label="Scroll to top">&#8679;</button>
     <script src="script.js"></script>
 </body>
-
 </html>
