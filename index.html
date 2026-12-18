@@ -6,7 +6,7 @@
     <title>Sufian Hamza | Backend Engineer and Flood Data</title>
     <meta name="description" content="Sufian Hamza is a backend engineer in Accra, Ghana. He builds APIs with NestJS and Django and works on flood and hazard data at NADMO." />
     <meta name="author" content="Sufian Hamza" />
-    <meta name="theme-color" content="#2338e8" />
+    <meta name="theme-color" content="#f6f7f9" />
     <link rel="canonical" href="https://sufianhamza.netlify.app/" />
 
     <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800;900&family=Red+Hat+Mono:wght@500;600&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <script>
         (function () {
@@ -33,188 +33,148 @@
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="bar">
-        <a class="bar-name" href="#top">Sufian Hamza</a>
-        <nav aria-label="Primary">
-            <a href="#about">About</a>
-            <a href="#work">Work</a>
-            <a href="#skills">Skills</a>
-            <a href="#training">Training</a>
-            <a href="#writing">Writing</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <button id="theme-toggle" class="theme" type="button" aria-pressed="false">Dark mode</button>
-    </header>
+    <div class="sheet">
+        <header class="bar">
+            <a class="bar-name" href="#top">Sufian Hamza</a>
+            <nav aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#skills">Skills</a>
+                <a href="#training">Training</a>
+                <a href="#writing">Writing</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button id="theme-toggle" class="theme" type="button" aria-pressed="false">Dark mode</button>
+        </header>
 
-    <main id="main">
-        <section id="top" class="hero">
-            <h1><span>Sufian</span> <span>Hamza</span></h1>
-            <div class="hero-row">
-                <p class="lede">Backend engineer in Accra. I build APIs and data systems, and I map flood risk for Ghana's National Disaster Management Organisation (NADMO).</p>
+        <main id="main">
+            <section id="top" class="hero">
+                <h1>Sufian Hamza</h1>
+                <p class="lede">Backend engineer in Accra. I build APIs and data systems, and I map flood risk for Ghana's National Disaster Management Organisation (NADMO). Before software, I drew roof trusses for a living.</p>
                 <div class="actions">
-                    <a class="btn btn-yellow" href="./assets/Hamza_Sufian_CV_2026.pdf">Download CV</a>
-                    <a class="btn btn-white" href="mailto:hamzasufian2014@gmail.com">Email me</a>
+                    <a class="btn btn-solid" href="./assets/Hamza_Sufian_CV_2026.pdf">Download CV</a>
+                    <a class="btn btn-line" href="mailto:hamzasufian2014@gmail.com">Email me</a>
                 </div>
-            </div>
-            <figure class="gauge">
-                <div id="chart" role="img" aria-label="River-stage chart with two flood peaks. The second peak crosses the warning line."></div>
-                <figcaption>River stage over four days, invented data. Move across the chart to read it.</figcaption>
-            </figure>
-        </section>
 
-        <section id="about" class="block">
-            <h2>About</h2>
-            <p class="statement">I trained as a construction technologist, spent five years as a truss engineer, then moved into software through ALX Africa in 2023. Now I split my time between two kinds of work.</p>
-            <dl class="pair">
-                <div>
-                    <dt>Backend</dt>
-                    <dd>Part-time backend developer at Forj since December 2025, working in NestJS, TypeORM, PostgreSQL, and Redis, with real-time messaging and calls over WebSockets. Before that, Django and Celery services at Strategic Structures.</dd>
-                </div>
-                <div>
-                    <dt>Hazard data</dt>
-                    <dd>Data and GIS at NADMO's Hydrometeorological Department since February 2025. I collect and validate field data, map flood-prone areas in QGIS, and support early-warning and flood-mapping products, including COS-2 International Charter work.</dd>
-                </div>
-            </dl>
-        </section>
+                <figure class="truss">
+                    <div class="truss-controls">
+                        <label for="load">Load</label>
+                        <input id="load" type="range" min="0" max="120" step="1" value="60" />
+                        <output id="load-out" for="load">60 kN</output>
+                        <p class="hint">Drag the slider, or select a joint to move the load there.</p>
+                    </div>
+                    <div id="truss" role="group" aria-label="Interactive Warren truss. Select a joint to place the load."></div>
+                    <figcaption>
+                        <span class="key"><i class="sw sw-t"></i>Tension</span>
+                        <span class="key"><i class="sw sw-c"></i>Compression</span>
+                        <span id="truss-read" class="read">Forces in kN. Line thickness shows size.</span>
+                    </figcaption>
+                </figure>
+            </section>
 
-        <section id="work" class="block">
-            <h2>Work</h2>
-            <ul class="rows">
-                <li>
-                    <h3>Forj</h3>
+            <section id="about" class="block">
+                <div class="dim"><span class="ln"></span><h2>About</h2><span class="ln"></span></div>
+                <p class="statement">I trained as a construction technologist, spent five years as a truss engineer, then moved into software through ALX Africa in 2023. Now I split my time between two kinds of work.</p>
+                <dl class="pair">
                     <div>
-                        <p>Backend for a dating and social app: authentication, profiles, messaging, and real-time communication and calls, with third-party integrations and automated tests.</p>
-                        <p class="stack">NestJS, TypeORM, PostgreSQL, Redis, WebSockets. Source is private.</p>
+                        <dt>Backend</dt>
+                        <dd>Part-time backend developer at Forj since December 2025, working in NestJS, TypeORM, PostgreSQL, and Redis, with real-time messaging and calls over WebSockets. Before that, Django and Celery services at Strategic Structures.</dd>
                     </div>
-                </li>
-                <li>
-                    <h3>NADMO building hazard screening model</h3>
                     <div>
-                        <p>An Excel decision-support tool for screening hazardous buildings. Weighted multi-criteria scoring from 0 to 100, severity classes with an emergency override, an auto-ranked priority register, dashboard KPIs, and GIS export for QGIS mapping.</p>
-                        <p class="stack">Excel, QGIS. Internal tool.</p>
+                        <dt>Hazard data</dt>
+                        <dd>Data and GIS at NADMO's Hydrometeorological Department since February 2025. I collect and validate field data, map flood-prone areas in QGIS, and support early-warning and flood-mapping products, including COS-2 International Charter work.</dd>
                     </div>
-                </li>
-                <li>
-                    <h3>Odaw basin flood modelling</h3>
-                    <div>
-                        <p>Workshop capstone. I calibrated an HEC-HMS rainfall-runoff model of the Odaw basin (NSE 0.82, PBIAS +2.8% on a course dataset), tested a retention basin against the 10-year storm, and mapped the flood with HEC-RAS 2D.</p>
-                        <p class="stack">HEC-HMS, HEC-RAS 2D, GIS. Coursework.</p>
-                    </div>
-                </li>
-                <li>
-                    <h3>Resolve (E-Vote) backend</h3>
-                    <div>
-                        <p>Election creation and management with Bull queues and JWT.</p>
-                        <p class="links"><a href="https://github.com/hngprojects/E-Vote-BE">Code</a><a href="https://resolve.vote/">Live site</a><a href="https://api.staging.resolve.vote/api/docs#/">API docs</a></p>
-                    </div>
-                </li>
-                <li>
-                    <h3>Project Nexus</h3>
-                    <div>
-                        <p>A movie discovery API with Swagger docs.</p>
-                        <p class="links"><a href="https://github.com/zee-ham-su/Project-Nexus">Code</a><a href="https://sankofa-flix.vercel.app/">Live site</a><a href="https://flick-nexus-finder-7b5f0047c57a.herokuapp.com/api/docs/">API docs</a></p>
-                    </div>
-                </li>
-                <li>
-                    <h3>School Management System</h3>
-                    <div>
-                        <p>A school administration platform built with a team.</p>
-                        <p class="links"><a href="https://github.com/myssinc/SMS">Code</a></p>
-                    </div>
-                </li>
-                <li>
-                    <h3>E-commerce APIs</h3>
-                    <div>
-                        <p>Registration, product catalogue, and order processing with Express and MongoDB.</p>
-                        <p class="links"><a href="https://github.com/zee-ham-su/EThread">Code</a><a href="https://youtu.be/S31Y5nQ3_Ek">Demo video</a></p>
-                    </div>
-                </li>
-                <li>
-                    <h3>Community Connect</h3>
-                    <div>
-                        <p>A community platform built as a team project.</p>
-                        <p class="links"><a href="https://github.com/zee-ham-su/comconn">Code</a><a href="https://youtu.be/AJQCdvx_MZY">Demo video</a></p>
-                    </div>
-                </li>
-                <li>
-                    <h3>Airbnb clone</h3>
-                    <div>
-                        <p>Flask and SQL app with authentication, listings, and bookings.</p>
-                        <p class="links"><a href="https://github.com/zee-ham-su/AirBnB_clone_v3">Code</a></p>
-                    </div>
-                </li>
-            </ul>
-        </section>
+                </dl>
+            </section>
 
-        <section id="skills" class="block">
-            <h2>Skills</h2>
-            <dl class="skills">
-                <div>
-                    <dt>Backend</dt>
-                    <dd><ul><li>TypeScript</li><li>Node.js</li><li>NestJS</li><li>Express.js</li><li>Python</li><li>Django</li><li>Flask</li><li>REST APIs</li><li>WebSockets</li></ul></dd>
-                </div>
-                <div>
-                    <dt>Data and infrastructure</dt>
-                    <dd><ul><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Redis</li><li>Celery</li><li>Bull Queue</li><li>TypeORM</li><li>Prisma</li><li>Docker</li><li>GitHub Actions</li></ul></dd>
-                </div>
-                <div>
-                    <dt>GIS and field data</dt>
-                    <dd><ul><li>QGIS</li><li>HEC-HMS</li><li>HEC-RAS 2D</li><li>Flood mapping</li><li>KoboToolbox</li><li>Hydrometeorological data</li><li>Data cleaning and validation</li></ul></dd>
-                </div>
-            </dl>
-        </section>
+            <section id="work" class="block">
+                <div class="dim"><span class="ln"></span><h2>Work</h2><span class="ln"></span></div>
+                <table class="sched">
+                    <thead><tr><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">Built with</th><th scope="col">Links</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Forj</th><td>Backend for a dating and social app: authentication, profiles, messaging, and real-time communication and calls, with third-party integrations and automated tests.</td><td>NestJS, TypeORM, PostgreSQL, Redis, WebSockets</td><td>Source is private</td></tr>
+                        <tr><th scope="row">NADMO building hazard screening model</th><td>An Excel decision-support tool for screening hazardous buildings. Weighted multi-criteria scoring from 0 to 100, severity classes with an emergency override, an auto-ranked priority register, dashboard KPIs, and GIS export for QGIS mapping.</td><td>Excel, QGIS</td><td>Internal tool</td></tr>
+                        <tr><th scope="row">Odaw basin flood modelling</th><td>Workshop capstone. I calibrated an HEC-HMS rainfall-runoff model of the Odaw basin (NSE 0.82, PBIAS +2.8% on a course dataset), tested a retention basin against the 10-year storm, and mapped the flood with HEC-RAS 2D.</td><td>HEC-HMS, HEC-RAS 2D, GIS</td><td>Coursework</td></tr>
+                        <tr><th scope="row">Resolve (E-Vote) backend</th><td>Election creation and management with Bull queues and JWT.</td><td>NestJS, TypeORM, PostgreSQL</td><td class="links"><a href="https://github.com/hngprojects/E-Vote-BE">Code</a> <a href="https://resolve.vote/">Live site</a> <a href="https://api.staging.resolve.vote/api/docs#/">API docs</a></td></tr>
+                        <tr><th scope="row">Project Nexus</th><td>A movie discovery API with Swagger docs.</td><td>REST API, Swagger</td><td class="links"><a href="https://github.com/zee-ham-su/Project-Nexus">Code</a> <a href="https://sankofa-flix.vercel.app/">Live site</a> <a href="https://flick-nexus-finder-7b5f0047c57a.herokuapp.com/api/docs/">API docs</a></td></tr>
+                        <tr><th scope="row">School Management System</th><td>A school administration platform built with a team.</td><td>Team project</td><td class="links"><a href="https://github.com/myssinc/SMS">Code</a></td></tr>
+                        <tr><th scope="row">E-commerce APIs</th><td>Registration, product catalogue, and order processing.</td><td>Express, MongoDB</td><td class="links"><a href="https://github.com/zee-ham-su/EThread">Code</a> <a href="https://youtu.be/S31Y5nQ3_Ek">Demo video</a></td></tr>
+                        <tr><th scope="row">Community Connect</th><td>A community platform built as a team project.</td><td>Team project</td><td class="links"><a href="https://github.com/zee-ham-su/comconn">Code</a> <a href="https://youtu.be/AJQCdvx_MZY">Demo video</a></td></tr>
+                        <tr><th scope="row">Airbnb clone</th><td>Authentication, listings, and bookings.</td><td>Flask, SQL</td><td class="links"><a href="https://github.com/zee-ham-su/AirBnB_clone_v3">Code</a></td></tr>
+                    </tbody>
+                </table>
+            </section>
 
-        <section id="training" class="block">
-            <h2>Training</h2>
-            <ul class="table">
-                <li><span>Climate Data, Hydrological Modelling and Early Warning Systems</span><span class="meta">PERIPERI U and AUDA-NEPAD Water Centres of Excellence, Oct 2026</span></li>
-                <li><span>Project Manager Training, International Charter Space and Major Disasters</span><span class="meta">ESA and UAEFSA, Aug 2026</span></li>
-                <li><span>GIS Data Science and Flood Modelling</span><span class="meta">NADMO and Ghana Statistical Service</span></li>
-                <li><span>AI for Developers I and II</span><span class="meta">ALX Africa, 2025</span></li>
-                <li><span>ALX ProDev Backend</span><span class="meta">ALX Africa, 2024 to 2025. <a href="./assets/86-prodev-backend-certificate-hamza-sufian.png" download>Certificate</a></span></li>
-                <li><span>Software Engineering, Backend Specialization</span><span class="meta">ALX Africa, 2023 to 2024. <a href="./assets/17-short-specializations-certificate-hamza-sufian.png" download>Certificate</a></span></li>
-                <li><span>HNG Internship 11, finalist</span><span class="meta"><a href="./assets/HNG Internship 11_Hamza Sufian _certificate.pdf" download>Certificate</a></span></li>
-                <li><span>HNG Internship 12, finalist</span><span class="meta"><a href="./assets/HNG Internship 12_Hamza SUFIAN_certificate.pdf" download>Certificate</a></span></li>
-            </ul>
-        </section>
+            <section id="skills" class="block">
+                <div class="dim"><span class="ln"></span><h2>Skills</h2><span class="ln"></span></div>
+                <table class="sched skilltab">
+                    <thead><tr><th scope="col">Backend</th><th scope="col">Data and infrastructure</th><th scope="col">GIS and field data</th></tr></thead>
+                    <tbody><tr>
+                        <td><ul><li>TypeScript</li><li>Node.js</li><li>NestJS</li><li>Express.js</li><li>Python</li><li>Django</li><li>Flask</li><li>REST APIs</li><li>WebSockets</li></ul></td>
+                        <td><ul><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Redis</li><li>Celery</li><li>Bull Queue</li><li>TypeORM</li><li>Prisma</li><li>Docker</li><li>GitHub Actions</li></ul></td>
+                        <td><ul><li>QGIS</li><li>HEC-HMS</li><li>HEC-RAS 2D</li><li>Flood mapping</li><li>KoboToolbox</li><li>Hydrometeorological data</li><li>Data cleaning and validation</li></ul></td>
+                    </tr></tbody>
+                </table>
+            </section>
 
-        <section id="writing" class="block">
-            <h2>Writing</h2>
-            <ul class="posts">
-                <li><a href="blog/redis-caching.html">Understanding Redis caching</a><span>How Redis speeds up backend applications.</span></li>
-                <li><a href="https://medium.com/@hamzasufian2014/jwt-authentication-best-practices-a-guide-for-secure-web-applications-798b7a36f023">JWT authentication best practices</a><span>Secure JWT use in web applications.</span></li>
-                <li><a href="https://medium.com/@hamzasufian2014/overcoming-payment-integration-challenges-in-e-commerce-backend-development-c4e9971b0be3">Overcoming payment integration challenges in e-commerce backends</a><span>Common problems and how to handle them.</span></li>
-                <li><a href="https://medium.com/@hamzasufian2014/servers-databases-and-firewalls-oh-my-cc094ef1f914">Servers, databases, and firewalls</a><span>Managing backend infrastructure.</span></li>
-            </ul>
-        </section>
+            <section id="training" class="block">
+                <div class="dim"><span class="ln"></span><h2>Training</h2><span class="ln"></span></div>
+                <table class="sched">
+                    <thead><tr><th scope="col">Course</th><th scope="col">Issued by</th><th scope="col">When</th><th scope="col">File</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Climate Data, Hydrological Modelling and Early Warning Systems</th><td>PERIPERI U and AUDA-NEPAD Water Centres of Excellence</td><td>Oct 2026</td><td></td></tr>
+                        <tr><th scope="row">Project Manager Training, International Charter Space and Major Disasters</th><td>ESA and UAEFSA</td><td>Aug 2026</td><td></td></tr>
+                        <tr><th scope="row">GIS Data Science and Flood Modelling</th><td>NADMO and Ghana Statistical Service</td><td></td><td></td></tr>
+                        <tr><th scope="row">AI for Developers I and II</th><td>ALX Africa</td><td>2025</td><td></td></tr>
+                        <tr><th scope="row">ALX ProDev Backend</th><td>ALX Africa</td><td>2024 to 2025</td><td><a href="./assets/86-prodev-backend-certificate-hamza-sufian.png" download>Certificate</a></td></tr>
+                        <tr><th scope="row">Software Engineering, Backend Specialization</th><td>ALX Africa</td><td>2023 to 2024</td><td><a href="./assets/17-short-specializations-certificate-hamza-sufian.png" download>Certificate</a></td></tr>
+                        <tr><th scope="row">HNG Internship 11, finalist</th><td>HNG Internship</td><td>2024</td><td><a href="./assets/HNG Internship 11_Hamza Sufian _certificate.pdf" download>Certificate</a></td></tr>
+                        <tr><th scope="row">HNG Internship 12, finalist</th><td>HNG Internship</td><td></td><td><a href="./assets/HNG Internship 12_Hamza SUFIAN_certificate.pdf" download>Certificate</a></td></tr>
+                    </tbody>
+                </table>
+            </section>
 
-        <section id="contact" class="contact">
-            <h2>Contact</h2>
-            <p class="statement">Email is fastest. I'm open to backend roles and to hazard-data and GIS work.</p>
-            <div class="contact-grid">
-                <ul class="mails">
-                    <li><a href="mailto:hamzasufian2014@gmail.com">hamzasufian2014@gmail.com</a></li>
-                    <li><a href="mailto:hsufiian@yahoo.com">hsufiian@yahoo.com</a></li>
-                    <li><a href="https://www.linkedin.com/in/hamza-sufian-4b1200106/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                    <li><a href="https://github.com/zee-ham-su" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <section id="writing" class="block">
+                <div class="dim"><span class="ln"></span><h2>Writing</h2><span class="ln"></span></div>
+                <ul class="posts">
+                    <li><a href="blog/redis-caching.html">Understanding Redis caching</a><span>How Redis speeds up backend applications.</span></li>
+                    <li><a href="https://medium.com/@hamzasufian2014/jwt-authentication-best-practices-a-guide-for-secure-web-applications-798b7a36f023">JWT authentication best practices</a><span>Secure JWT use in web applications.</span></li>
+                    <li><a href="https://medium.com/@hamzasufian2014/overcoming-payment-integration-challenges-in-e-commerce-backend-development-c4e9971b0be3">Overcoming payment integration challenges in e-commerce backends</a><span>Common problems and how to handle them.</span></li>
+                    <li><a href="https://medium.com/@hamzasufian2014/servers-databases-and-firewalls-oh-my-cc094ef1f914">Servers, databases, and firewalls</a><span>Managing backend infrastructure.</span></li>
                 </ul>
-                <form id="contact-form" action="https://formspree.io/f/mjkwwynp" method="POST">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" autocomplete="name" required />
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required />
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                    <button type="submit" class="btn btn-yellow">Send message</button>
-                </form>
-            </div>
-        </section>
-    </main>
+            </section>
 
-    <footer class="foot">
-        <p>&copy; 2026 Sufian Hamza</p>
-        <a href="#top">Back to top</a>
-    </footer>
+            <section id="contact" class="block">
+                <div class="dim"><span class="ln"></span><h2>Contact</h2><span class="ln"></span></div>
+                <div class="titleblock">
+                    <dl class="tb">
+                        <div class="wide"><dt>Drawn by</dt><dd>Sufian Hamza, backend engineer and flood-data analyst</dd></div>
+                        <div class="wide"><dt>Email</dt><dd><a href="mailto:hamzasufian2014@gmail.com">hamzasufian2014@gmail.com</a></dd></div>
+                        <div class="wide"><dt>Second email</dt><dd><a href="mailto:hsufiian@yahoo.com">hsufiian@yahoo.com</a></dd></div>
+                        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hamza-sufian-4b1200106/" target="_blank" rel="noopener noreferrer">hamza-sufian</a></dd></div>
+                        <div><dt>GitHub</dt><dd><a href="https://github.com/zee-ham-su" target="_blank" rel="noopener noreferrer">zee-ham-su</a></dd></div>
+                        <div><dt>Location</dt><dd>Accra, Ghana</dd></div>
+                        <div><dt>Date</dt><dd id="today">December 2026</dd></div>
+                    </dl>
+                    <form id="contact-form" action="https://formspree.io/f/mjkwwynp" method="POST">
+                        <p class="form-title">Send a message</p>
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" autocomplete="name" required />
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required />
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-solid">Send message</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="foot">
+            <p>&copy; 2026 Sufian Hamza</p>
+            <a href="#top">Back to top</a>
+        </footer>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
