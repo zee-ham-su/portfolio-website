@@ -1,126 +1,113 @@
 (function () {
   var root = document.documentElement;
   var toggle = document.getElementById("theme-toggle");
-  var canvas = document.getElementById("terrain");
-  var slider = document.getElementById("level");
-  var out = document.getElementById("level-out");
-  var W = 960, H = 640, heights, colors = {}, level = parseFloat(slider.value);
+  var holder = document.getElementById("chart");
+  var NS = "http://www.w3.org/2000/svg";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---- terrain: invented heightfield with a river valley -------------
-  function hash(x, y) {
-    var n = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0;
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-  }
-  function vnoise(x, y) {
-    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
-    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-  }
-  function fbm(x, y) {
-    var s = 0, amp = 0.5, f = 1;
-    for (var i = 0; i < 5; i++) { s += amp * vnoise(x * f, y * f); amp *= 0.5; f *= 2; }
-    return s;
-  }
-  function buildTerrain() {
-    heights = new Float32Array(W * H);
-    for (var y = 0; y < H; y++) {
-      var cx = W * (0.36 + 0.17 * Math.sin(y / H * 5.2 + 0.6) + 0.05 * Math.sin(y / H * 13));
-      for (var x = 0; x < W; x++) {
-        var d = (x - cx) / W;
-        var h = 2.2 + 11 * fbm(x / W * 3.6 + 7.3, y / W * 3.6 + 2.1) - 6.5 * Math.exp(-(d * d) / 0.006);
-        heights[y * W + x] = h < 0 ? 0 : h;
-      }
-    }
-  }
-
-  // ---- drawing -------------------------------------------------------
-  function hex(v) {
-    v = v.trim();
-    return [parseInt(v.slice(1, 3), 16), parseInt(v.slice(3, 5), 16), parseInt(v.slice(5, 7), 16)];
-  }
-  function pack(c) { return (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; }
-  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t | 0, a[1] + (b[1] - a[1]) * t | 0, a[2] + (b[2] - a[2]) * t | 0]; }
-  function readColors() {
-    var cs = getComputedStyle(root);
-    ["land", "line", "index", "water", "deep", "shore"].forEach(function (k) {
-      colors[k] = hex(cs.getPropertyValue("--map-" + k));
-    });
-  }
-  var ctx, image, buf;
-  function draw() {
-    if (!ctx) return;
-    var land = pack(colors.land), line = pack(colors.line), idx = pack(colors.index), shore = pack(colors.shore);
-    var ramp = [];
-    for (var i = 0; i <= 32; i++) ramp.push(pack(mix(colors.water, colors.deep, i / 32)));
-    for (var y = 0; y < H; y++) {
-      for (var x = 0; x < W; x++) {
-        var i0 = y * W + x, h = heights[i0];
-        var hr = x < W - 1 ? heights[i0 + 1] : h, hd = y < H - 1 ? heights[i0 + W] : h;
-        var wet = h < level;
-        if (wet) {
-          if (hr >= level || hd >= level) { buf[i0] = shore; }
-          else { buf[i0] = ramp[Math.min(32, ((level - h) / 6 * 32) | 0)]; }
-        } else if ((hr < level) || (hd < level)) {
-          buf[i0] = shore;
-        } else {
-          var b = Math.floor(h), br = Math.floor(hr), bd = Math.floor(hd);
-          if (b !== br || b !== bd) {
-            var top = Math.max(b, br, bd);
-            buf[i0] = top % 5 === 0 ? idx : line;
-          } else { buf[i0] = land; }
-        }
-      }
-    }
-    ctx.putImageData(image, 0, 0);
-  }
-  function setLevel(v) {
-    level = v;
-    out.textContent = "+" + v.toFixed(1) + " m";
-    draw();
-  }
-
-  // ---- theme ---------------------------------------------------------
+  // ---- theme ----------------------------------------------------------
   function applyTheme(t, save) {
     root.dataset.theme = t;
     toggle.textContent = t === "dark" ? "Light mode" : "Dark mode";
     toggle.setAttribute("aria-pressed", String(t === "dark"));
     if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
-    readColors();
-    draw();
   }
+  applyTheme(root.dataset.theme, false);
   toggle.addEventListener("click", function () {
     applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
   });
 
-  // ---- init ----------------------------------------------------------
-  if (canvas.getContext) {
-    canvas.width = W; canvas.height = H;
-    ctx = canvas.getContext("2d");
-    image = ctx.createImageData(W, H);
-    buf = new Uint32Array(image.data.buffer);
-    buildTerrain();
+  // ---- hydrograph: invented river-stage data --------------------------
+  var N = 97, MAX = 6, WATCH = 3.0, WARN = 4.5;
+  var stage = [];
+  for (var i = 0; i < N; i++) {
+    var base = 1.1 + 0.15 * Math.sin(i / 7);
+    var p1 = 2.6 * Math.exp(-Math.pow((i - 26) / 7, 2) * 0.5);
+    var p2 = 3.9 * Math.exp(-Math.pow((i - 66) / 8.5, 2) * 0.5);
+    stage.push(base + p1 + p2 + 0.05 * Math.sin(i * 1.9));
   }
-  applyTheme(root.dataset.theme, false);
+  var peak = stage.indexOf(Math.max.apply(null, stage));
 
-  var target = parseFloat(slider.value), touched = false;
-  slider.addEventListener("input", function () { touched = true; setLevel(parseFloat(slider.value)); });
-
-  // one orchestrated moment: the water rises once on load
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && ctx) {
-    var start = null, dur = 2600;
-    setLevel(0);
-    slider.value = 0;
-    (function step(ts) {
-      if (touched) return;
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      var v = Math.round(target * e * 10) / 10;
-      slider.value = v; setLevel(v);
-      if (p < 1) requestAnimationFrame(step);
-    })(performance.now());
-    requestAnimationFrame(function () {});
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
   }
+
+  function build() {
+    holder.textContent = "";
+    var w = holder.clientWidth, h = holder.clientHeight;
+    if (!w || !h) return;
+    var top = 40, bottom = 6;
+    var X = function (i) { return (i / (N - 1)) * w; };
+    var Y = function (v) { return top + (1 - v / MAX) * (h - top - bottom); };
+    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, "aria-hidden": "true" }, holder);
+
+    var defs = el("defs", {}, svg);
+    var clipAbove = el("clipPath", { id: "above" }, defs);
+    el("rect", { x: 0, y: 0, width: w, height: Y(WARN) }, clipAbove);
+    var clipBelow = el("clipPath", { id: "below" }, defs);
+    el("rect", { x: 0, y: Y(WARN), width: w, height: h }, clipBelow);
+
+    // threshold lines
+    [[WATCH, "Watch 3.0 m"], [WARN, "Warning 4.5 m"]].forEach(function (t) {
+      el("line", { x1: 0, x2: w, y1: Y(t[0]), y2: Y(t[0]), stroke: "#fff", "stroke-opacity": 0.5, "stroke-dasharray": "5 6", "stroke-width": 1.5 }, svg);
+      var tx = el("text", { x: w - 4, y: Y(t[0]) - 6, "text-anchor": "end", fill: "#fff", "fill-opacity": 0.85, "font-size": 13, "font-family": "Hanken Grotesk, sans-serif", "font-weight": 600 }, svg);
+      tx.textContent = t[1];
+    });
+
+    var d = "", a;
+    for (var i = 0; i < N; i++) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(stage[i]).toFixed(1);
+    a = d + "L" + w + " " + h + "L0 " + h + "Z";
+    var area = el("path", { d: a, fill: "#fff", "fill-opacity": 0.12 }, svg);
+
+    var lineWhite = el("path", { d: d, fill: "none", stroke: "#fff", "stroke-width": 3.5, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#below)" }, svg);
+    var lineWarn = el("path", { d: d, fill: "none", stroke: "#ffd23f", "stroke-width": 4.5, "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#above)" }, svg);
+
+    // peak marker
+    var pk = el("g", {}, svg);
+    el("circle", { cx: X(peak), cy: Y(stage[peak]), r: 6, fill: "#ffd23f" }, pk);
+    var pt = el("text", { x: X(peak), y: Y(stage[peak]) - 14, "text-anchor": "middle", fill: "#ffd23f", "font-size": 15, "font-weight": 700, "font-family": "Hanken Grotesk, sans-serif" }, pk);
+    pt.textContent = "Peak " + stage[peak].toFixed(1) + " m";
+
+    // scrubber
+    var scrub = el("g", { visibility: "hidden" }, svg);
+    var sl = el("line", { y1: top - 6, y2: h, stroke: "#fff", "stroke-width": 1.5 }, scrub);
+    var sd = el("circle", { r: 5, fill: "#fff" }, scrub);
+    var st = el("text", { y: 12, fill: "#fff", "font-size": 14, "font-weight": 700, "font-family": "Hanken Grotesk, sans-serif" }, scrub);
+    function move(clientX) {
+      var r = holder.getBoundingClientRect();
+      var i = Math.max(0, Math.min(N - 1, Math.round(((clientX - r.left) / r.width) * (N - 1))));
+      var x = X(i);
+      sl.setAttribute("x1", x); sl.setAttribute("x2", x);
+      sd.setAttribute("cx", x); sd.setAttribute("cy", Y(stage[i]));
+      var right = x > w - 150;
+      st.setAttribute("x", right ? x - 8 : x + 8);
+      st.setAttribute("text-anchor", right ? "end" : "start");
+      st.textContent = "Hour " + i + ": " + stage[i].toFixed(1) + " m" + (stage[i] >= WARN ? " (warning)" : stage[i] >= WATCH ? " (watch)" : "");
+      scrub.setAttribute("visibility", "visible");
+    }
+    holder.onpointermove = function (e) { move(e.clientX); };
+    holder.onpointerleave = function () { scrub.setAttribute("visibility", "hidden"); };
+
+    // one orchestrated moment: the line draws in once
+    if (!reduce && !build.done) {
+      build.done = true;
+      var len = 0;
+      [lineWhite, lineWarn].forEach(function (p) { len = Math.max(len, p.getTotalLength()); });
+      [lineWhite, lineWarn].forEach(function (p) {
+        p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+        p.getBoundingClientRect();
+        p.style.transition = "stroke-dashoffset 2.4s cubic-bezier(.4,.1,.2,1)";
+        p.style.strokeDashoffset = 0;
+      });
+      area.style.opacity = 0; area.style.transition = "opacity 1.2s ease 1.4s";
+      pk.style.opacity = 0; pk.style.transition = "opacity 0.5s ease 2.2s";
+      requestAnimationFrame(function () { area.style.opacity = 1; pk.style.opacity = 1; });
+    }
+  }
+  build();
+  var t;
+  window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 120); });
 })();
