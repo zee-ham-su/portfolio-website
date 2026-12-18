@@ -1,9 +1,11 @@
 (function () {
   var root = document.documentElement;
-  var toggle = document.getElementById("theme-toggle");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // ---- theme and date ------------------------------------------------
+  // ---- theme ----------------------------------------------------------
+  var toggle = $("#theme-toggle");
   function applyTheme(t, save) {
     root.dataset.theme = t;
     toggle.textContent = t === "dark" ? "Light mode" : "Dark mode";
@@ -11,154 +13,133 @@
     if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
   }
   applyTheme(root.dataset.theme, false);
-  toggle.addEventListener("click", function () {
-    applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  toggle.addEventListener("click", function () { applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true); });
+
+  // ---- sidebar highlights the section in view -------------------------
+  var links = $$(".side nav a");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    $$("main section[id]").forEach(function (s) { io.observe(s); });
+  }
+
+  // ---- data, read from the page so there is one source of truth -------
+  function text(el) { return el.textContent.replace(/\s+/g, " ").trim(); }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); }
+
+  function projectJSON(li) {
+    var o = { slug: li.dataset.slug, name: text($("h3", li)), description: text($(".desc", li)) };
+    if (li.dataset.stack) o.stack = li.dataset.stack.split(",");
+    if (li.dataset.note) o.note = li.dataset.note;
+    var a = $$(".links a", li);
+    if (a.length) { o.links = {}; a.forEach(function (x) { o.links[slug(text(x))] = x.href; }); }
+    return o;
+  }
+  var projects = $$(".proj").map(projectJSON);
+  var skills = {};
+  $$("#skilltab tbody tr").forEach(function (tr) { skills[tr.dataset.key] = $$("li", tr).map(text); });
+  var training = $$("#traintab tbody tr").map(function (tr) {
+    var c = $$("th, td", tr), o = { course: text(c[0]), issued_by: text(c[1]) };
+    if (text(c[2])) o.when = text(c[2]);
+    var a = $("a", c[3]); if (a) o.certificate = a.href;
+    return o;
   });
-  var today = document.getElementById("today");
-  if (today) today.textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  var posts = $$("#posts li").map(function (li) { var a = $("a", li); return { title: text(a), url: a.href, summary: text($("span", li)) }; });
+  var cvHref = $(".actions .btn-solid").href;
+  var engineer = {
+    name: "Sufian Hamza",
+    role: "Backend engineer",
+    location: "Accra, Ghana",
+    currently: [
+      { organisation: "Forj Online", role: "Backend developer (part-time)", since: "2025-12", stack: ["NestJS", "TypeORM", "PostgreSQL", "Redis", "WebSockets"] },
+      { organisation: "NADMO, Hydrometeorological Department", role: "Data and GIS", since: "2025-02", tools: ["QGIS", "KoboToolbox", "HEC-HMS", "HEC-RAS 2D"] }
+    ],
+    education: [{ school: "KNUST", degree: "BSc Construction Technology and Management", years: "2012 to 2016" }],
+    contact: { email: ["hamzasufian2014@gmail.com", "hsufiian@yahoo.com"], github: "https://github.com/zee-ham-su", linkedin: "https://www.linkedin.com/in/hamza-sufian-4b1200106/" },
+    endpoints: ["/projects", "/skills", "/training", "/posts", "/cv"]
+  };
+  var routes = {
+    "/": { service: "sufian-hamza", description: "Portfolio of a backend engineer who also works on flood data.", endpoints: ["/engineer", "/projects", "/skills", "/training", "/posts", "/cv"] },
+    "/engineer": engineer,
+    "/projects": projects,
+    "/skills": skills,
+    "/training": training,
+    "/posts": posts,
+    "/cv": { download: cvHref, format: "pdf" }
+  };
 
-  // ---- Warren truss, solved by the method of joints -------------------
-  // Joints 0-4 are the bottom chord, 5-8 the top chord. 1 panel = 2 m.
-  var NS = "http://www.w3.org/2000/svg";
-  var P = [[100, 270], [300, 270], [500, 270], [700, 270], [900, 270], [200, 97], [400, 97], [600, 97], [800, 97]];
-  var NAMES = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
-  var M = [[0, 1], [1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [7, 8], [0, 5], [5, 1], [1, 6], [6, 2], [2, 7], [7, 3], [3, 8], [8, 4]];
-  var holder = document.getElementById("truss");
-  var slider = document.getElementById("load");
-  var out = document.getElementById("load-out");
-  var read = document.getElementById("truss-read");
-  var load = parseFloat(slider.value), sel = 2, touched = false;
-
-  function solve(p, joint) {
-    var n = 18, A = [], b = [], i, j, k;
-    for (i = 0; i < n; i++) { A.push(new Array(n).fill(0)); b.push(0); }
-    M.forEach(function (m, k) {
-      var a = m[0], c = m[1];
-      var dx = P[c][0] - P[a][0], dy = P[a][1] - P[c][1], L = Math.hypot(dx, dy);
-      var ux = dx / L, uy = dy / L;
-      A[2 * a][k] += ux; A[2 * a + 1][k] += uy;
-      A[2 * c][k] -= ux; A[2 * c + 1][k] -= uy;
+  // ---- console --------------------------------------------------------
+  var form = $("#req"), input = $("#path"), statusEl = $("#status"), bodyEl = $("#body"), code = $("code", bodyEl);
+  var timer = null;
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function hl(line) {
+    return esc(line).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)/g, function (m, str, colon, bool, num) {
+      if (str) return colon ? '<span class="k">' + str + "</span>" + colon : '<span class="s">' + str + "</span>";
+      if (bool) return '<span class="b">' + bool + "</span>";
+      return '<span class="n">' + num + "</span>";
     });
-    A[0][15] = 1; A[1][16] = 1; A[9][17] = 1;      // pin at A, roller at E
-    b[2 * joint + 1] = p;                           // downward load on a joint
-    for (i = 0; i < n; i++) {
-      var piv = i;
-      for (j = i + 1; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[piv][i])) piv = j;
-      var t = A[i]; A[i] = A[piv]; A[piv] = t; var tb = b[i]; b[i] = b[piv]; b[piv] = tb;
-      for (j = i + 1; j < n; j++) {
-        var f = A[j][i] / A[i][i];
-        if (!f) continue;
-        for (k = i; k < n; k++) A[j][k] -= f * A[i][k];
-        b[j] -= f * b[i];
-      }
-    }
-    var x = new Array(n).fill(0);
-    for (i = n - 1; i >= 0; i--) {
-      var s = b[i];
-      for (j = i + 1; j < n; j++) s -= A[i][j] * x[j];
-      x[i] = s / A[i][i];
-    }
-    return x.slice(0, 15);
   }
-
-  function el(name, attrs, parent) {
-    var n = document.createElementNS(NS, name);
-    for (var k in attrs) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n);
-    return n;
+  function norm(p) {
+    p = p.trim().split("?")[0].split("#")[0];
+    if (!p) return "/";
+    if (p.charAt(0) !== "/") p = "/" + p;
+    if (p.length > 1) p = p.replace(/\/+$/, "");
+    return p.toLowerCase();
   }
-  function txt(parent, attrs, s) { var t = el("text", attrs, parent); t.textContent = s; return t; }
-
-  function draw() {
-    var F = solve(load, sel);
-    var maxT = 0, maxC = 0, iT = -1, iC = -1;
-    F.forEach(function (f, i) {
-      if (f > maxT) { maxT = f; iT = i; }
-      if (-f > maxC) { maxC = -f; iC = i; }
-    });
-    var maxAbs = Math.max(maxT, maxC, 1e-6);
-    holder.textContent = "";
-    var svg = el("svg", { viewBox: "0 0 1000 424", "aria-hidden": "false" }, holder);
-
-    // supports
-    var g = el("g", {}, svg);
-    el("polygon", { points: "100,270 80,304 120,304", class: "ink", "stroke-width": 2.5 }, g);
-    el("line", { x1: 66, x2: 134, y1: 304, y2: 304, class: "ink", "stroke-width": 2.5 }, g);
-    for (var h = 0; h < 5; h++) el("line", { x1: 72 + h * 14, x2: 62 + h * 14, y1: 304, y2: 316, class: "ink", "stroke-width": 1.5 }, g);
-    el("circle", { cx: 900, cy: 285, r: 14, class: "ink", "stroke-width": 2.5 }, g);
-    el("line", { x1: 866, x2: 934, y1: 304, y2: 304, class: "ink", "stroke-width": 2.5 }, g);
-    for (h = 0; h < 5; h++) el("line", { x1: 872 + h * 14, x2: 862 + h * 14, y1: 304, y2: 316, class: "ink", "stroke-width": 1.5 }, g);
-
-    // members
-    var mem = el("g", { "stroke-linecap": "butt" }, svg);
-    var lab = el("g", {}, svg);
-    M.forEach(function (m, i) {
-      var a = P[m[0]], c = P[m[1]], f = F[i];
-      var cls = Math.abs(f) < 0.05 ? "m-z" : (f > 0 ? "m-t" : "m-c");
-      var w = 3 + 13 * Math.abs(f) / maxAbs;
-      el("line", { x1: a[0], y1: a[1], x2: c[0], y2: c[1], class: cls, "stroke-width": w.toFixed(1) }, mem);
-      if (Math.abs(f) >= 0.5) {
-        var mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
-        var dx = c[0] - a[0], dy = c[1] - a[1], L = Math.hypot(dx, dy);
-        var nx = -dy / L, ny = dx / L;
-        if (ny > 0) { nx = -nx; ny = -ny; }                 // keep labels on the upper side
-        var inside = m[0] >= 5 && m[1] >= 5 ? 1 : 0;       // top chord: label above
-        var off = (w / 2) + 14;
-        if (!inside && m[0] < 5 && m[1] < 5) { nx = -nx; ny = -ny; } // bottom chord: label below
-        txt(lab, { x: mx + nx * off, y: my + ny * off + 5, "text-anchor": "middle", class: "flabel" }, (f > 0 ? "+" : "") + f.toFixed(0));
-      }
-    });
-
-    // load arrow
-    var jp = P[sel], top = sel >= 5, len = 30 + load * 0.45;
-    var tail = top ? jp[1] - 22 - len : jp[1] + 22;
-    var head = top ? jp[1] - 22 : jp[1] + 22 + len;
-    if (load > 0) {
-      el("line", { x1: jp[0], x2: jp[0], y1: tail, y2: head - 8, class: "ink", "stroke-width": 3 }, svg);
-      el("polygon", { points: (jp[0] - 8) + "," + (head - 14) + " " + (jp[0] + 8) + "," + (head - 14) + " " + jp[0] + "," + head, class: "inkfill" }, svg);
-      txt(svg, { x: jp[0] + 14, y: (tail + head) / 2 + 6, class: "loadtxt" }, load + " kN");
-    }
-
-    // joints (focusable)
-    P.forEach(function (p, i) {
-      el("circle", { cx: p[0], cy: p[1], r: 8, class: "joint" + (i === sel ? " sel" : "") }, svg);
-      var hit = el("circle", { cx: p[0], cy: p[1], r: 22, class: "hit", tabindex: 0, role: "button", "aria-label": "Place the load at joint " + NAMES[i] + (i === sel ? " (current)" : "") }, svg);
-      hit.addEventListener("click", function () { place(i); });
-      hit.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); place(i); } });
-      var lx = i === 4 ? p[0] + 24 : p[0] - 20, ly = i >= 5 ? p[1] - 14 : (i === 0 || i === 4 ? p[1] - 14 : p[1] + 32);
-      txt(svg, { x: lx, y: ly, "text-anchor": "middle", class: "dimtxt" }, NAMES[i]);
-    });
-
-    // dimension lines
-    var d = el("g", {}, svg);
-    el("line", { x1: 100, x2: 900, y1: 408, y2: 408, class: "ink", "stroke-width": 1.5 }, d);
-    [100, 300, 500, 700, 900].forEach(function (x) { el("line", { x1: x, x2: x, y1: 400, y2: 416, class: "ink", "stroke-width": 1.5 }, d); });
-    txt(d, { x: 500, y: 399, "text-anchor": "middle", class: "dimtxt" }, "4 panels at 2.0 m = 8.0 m");
-    el("line", { x1: 40, x2: 40, y1: 97, y2: 270, class: "ink", "stroke-width": 1.5 }, d);
-    el("line", { x1: 32, x2: 48, y1: 97, y2: 97, class: "ink", "stroke-width": 1.5 }, d);
-    el("line", { x1: 32, x2: 48, y1: 270, y2: 270, class: "ink", "stroke-width": 1.5 }, d);
-    var vt = txt(d, { x: 28, y: 184, "text-anchor": "middle", class: "dimtxt", transform: "rotate(-90 28 184)" }, "1.73 m");
-
-    out.textContent = load + " kN";
-    var mname = function (i) { return NAMES[M[i][0]] + NAMES[M[i][1]]; };
-    read.textContent = load === 0 ? "No load. Forces in kN, thickness shows size." :
-      "Load " + load + " kN at joint " + NAMES[sel] + ". Most tension +" + maxT.toFixed(0) + " (" + mname(iT) + "), most compression -" + maxC.toFixed(0) + " (" + mname(iC) + ").";
+  function send(path, animate) {
+    path = norm(path);
+    input.value = path;
+    clearInterval(timer);
+    var ok = Object.prototype.hasOwnProperty.call(routes, path);
+    var payload = ok ? routes[path] : { error: "Not Found", path: path, try: Object.keys(routes) };
+    var json = JSON.stringify(payload, null, 2), lines = json.split("\n");
+    var size = new Blob([json]).size;
+    statusEl.innerHTML = ok ? '<b class="ok">200 OK</b>application/json, ' + (size / 1024).toFixed(1) + " KB"
+                            : '<b class="warn">404 Not Found</b>application/json, ' + (size / 1024).toFixed(1) + " KB";
+    bodyEl.scrollTop = 0;
+    if (!animate || reduce) { code.innerHTML = lines.map(hl).join("\n"); return; }
+    code.innerHTML = "";
+    var i = 0, step = Math.max(1, Math.ceil(lines.length / 70));
+    bodyEl.setAttribute("aria-busy", "true");
+    timer = setInterval(function () {
+      i = Math.min(lines.length, i + step);
+      code.innerHTML = lines.slice(0, i).map(hl).join("\n");
+      if (i >= lines.length) { clearInterval(timer); bodyEl.removeAttribute("aria-busy"); }
+    }, 28);
   }
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value, false); });
+  $$(".chips button").forEach(function (b) { b.addEventListener("click", function () { send(b.dataset.p, false); }); });
+  send("/engineer", true);   // one orchestrated moment: the response streams in once
 
-  function place(i) { touched = true; sel = i; draw(); }
-  slider.addEventListener("input", function () { touched = true; load = parseFloat(slider.value); draw(); });
+  // ---- per-project JSON toggles ---------------------------------------
+  $$(".proj").forEach(function (li, i) {
+    var btn = $(".jbtn", li), pre = null;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      if (!pre) { pre = document.createElement("pre"); pre.className = "pj"; pre.tabIndex = 0; pre.setAttribute("aria-label", "JSON for " + projects[i].name); pre.innerHTML = JSON.stringify(projects[i], null, 2).split("\n").map(hl).join("\n").replace(/<span class="k">/g, '<span class="k">'); li.appendChild(pre); }
+      pre.hidden = open;
+      btn.setAttribute("aria-expanded", String(!open));
+      btn.textContent = open ? "View JSON" : "Hide JSON";
+    });
+  });
 
-  // one orchestrated moment: the load comes on once at page load
-  var target = load;
-  if (!reduce) {
-    var start = null, dur = 1800;
-    load = 0; slider.value = 0; draw();
-    (function step(ts) {
-      if (touched) return;
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      load = Math.round(target * e); slider.value = load; draw();
-      if (p < 1) requestAnimationFrame(step);
-    })(performance.now());
-  } else { draw(); }
+  // ---- contact form: a real POST ---------------------------------------
+  var cf = $("#contact-form"), fs = $("#form-status");
+  cf.addEventListener("submit", function (e) {
+    if (!window.fetch || !window.FormData) return;
+    e.preventDefault();
+    var btn = $(".btn", cf);
+    btn.disabled = true; fs.innerHTML = '<b class="warn">Sending</b>POST /contact';
+    fetch(cf.action, { method: "POST", body: new FormData(cf), headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (r.ok) { fs.innerHTML = '<b class="ok">' + r.status + " OK</b>Message sent. I will reply by email."; cf.reset(); }
+        else { fs.innerHTML = '<b class="err">' + r.status + " Error</b>Could not send. Email me instead."; }
+      })
+      .catch(function () { fs.innerHTML = '<b class="err">Network error</b>Could not send. Email me instead.'; })
+      .then(function () { btn.disabled = false; });
+  });
 })();
