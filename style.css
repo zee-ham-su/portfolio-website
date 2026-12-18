@@ -1014,3 +1014,10 @@ body.dark-mode #contact-info {
 }
 .project-desc { line-height: 1.6; margin: 0.4rem 0; }
 .project-tags { font-size: 0.85rem; opacity: 0.75; margin: 0.4rem 0 0.2rem; }
+
+/* Work history */
+.work-list { display: grid; gap: 1.2rem; max-width: 900px; margin: 0 auto; }
+.work-item { padding: 1.2rem 1.4rem; text-align: left; }
+.work-role { margin: 0; font-size: 1.15rem; }
+.work-org { margin: 0.2rem 0 0.6rem; opacity: 0.75; font-size: 0.92rem; }
+.work-points { margin: 0; padding-left: 1.2rem; line-height: 1.6; }

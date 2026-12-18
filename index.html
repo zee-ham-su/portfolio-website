@@ -10,19 +10,19 @@
     <meta name="author" content="Sufian Hamza" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0f766e" />
-    <link rel="canonical" href="https://zee-ham-su.github.io/portfolio-website/" />
+    <link rel="canonical" href="https://sufianhamza.netlify.app/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sufian Hamza | Backend Developer" />
     <meta property="og:description" content="Backend developer portfolio showcasing projects, certifications, and technical writing." />
-    <meta property="og:url" content="https://zee-ham-su.github.io/portfolio-website/" />
-    <meta property="og:image" content="https://zee-ham-su.github.io/portfolio-website/assets/project-4.png" />
+    <meta property="og:url" content="https://sufianhamza.netlify.app/" />
+    <meta property="og:image" content="https://sufianhamza.netlify.app/assets/project-4.png" />
     <meta property="og:image:alt" content="Project preview from Sufian Hamza portfolio" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sufian Hamza | Backend Developer" />
     <meta name="twitter:description" content="Backend developer portfolio showcasing projects, certifications, and technical writing." />
-    <meta name="twitter:image" content="https://zee-ham-su.github.io/portfolio-website/assets/project-4.png" />
+    <meta name="twitter:image" content="https://sufianhamza.netlify.app/assets/project-4.png" />
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
@@ -34,7 +34,8 @@
         <div>
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
+                <li><a href="#work-history">Work</a></li>
+                <li><a href="#experience">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -50,7 +51,8 @@
             </button>
             <ul class="menu-links">
                 <li><a href="#about" onclick="toggleMenu()">About</a></li>
-                <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+                <li><a href="#work-history" onclick="toggleMenu()">Work</a></li>
+                <li><a href="#experience" onclick="toggleMenu()">Skills</a></li>
                 <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
                 <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
             </ul>
@@ -107,9 +109,42 @@
             <img loading="lazy" decoding="async" src="./assets/arrow.png" alt="Arrow icon" class="icon" />
         </a>
     </section>
+    <section id="work-history">
+        <p class="section__text__p1">Where I've Worked</p>
+        <h1 class="title">Work History</h1>
+        <div class="experience-details-container">
+            <div class="work-list">
+            <div class="details-container work-item">
+                <h3 class="work-role">Hydrometeorological Department &ndash; Data &amp; GIS</h3>
+                <p class="work-org">NADMO (ACDCO) &middot; Feb 2025 &ndash; Present</p>
+                <ul class="work-points"><li>Collect, validate, and analyse hydrometeorological and disaster-risk data for operational reporting.</li><li>Map flood-prone areas, storm drains, river bodies, and retention basins with GIS across districts and municipalities.</li><li>Run digital field-data workflows with KoboToolbox, Google Forms, and QGIS.</li><li>Contribute to flood-mapping products, including COS-2 / International Charter activities, and technical inputs to early-warning systems.</li></ul>
+            </div>
+            <div class="details-container work-item">
+                <h3 class="work-role">Backend Developer (Part-time)</h3>
+                <p class="work-org">Forj Online &middot; Dec 2025 &ndash; Present</p>
+                <ul class="work-points"><li>Build and maintain NestJS, TypeORM, PostgreSQL, and Redis services.</li><li>Develop APIs for authentication, profiles, and messaging, plus real-time messaging and call features over WebSockets.</li><li>Write tests, manage database changes, and work through code-reviewed feature branches.</li></ul>
+            </div>
+            <div class="details-container work-item">
+                <h3 class="work-role">Backend Developer (Remote)</h3>
+                <p class="work-org">Strategic Structures Inc. &middot; Oct 2024 &ndash; 2025</p>
+                <ul class="work-points"><li>Built Django, PostgreSQL, Redis, and Celery services for asynchronous task processing.</li><li>Designed RESTful APIs and automated CI/CD with GitHub Actions.</li></ul>
+            </div>
+            <div class="details-container work-item">
+                <h3 class="work-role">Backend Developer Intern (Remote)</h3>
+                <p class="work-org">HNG Internship &middot; Jun 2024 &ndash; Aug 2024</p>
+                <ul class="work-points"><li>Built game-room joining via links, avatar selection, card validation, and notification controls, with tests.</li></ul>
+            </div>
+            <div class="details-container work-item">
+                <h3 class="work-role">Truss Engineer</h3>
+                <p class="work-org">K.K. Peprah Roofing Co. Ltd. &middot; Jun 2018 &ndash; May 2023</p>
+                <ul class="work-points"><li>Prepared truss design drawings, cost estimates, and documentation, and led on-site installation.</li></ul>
+            </div>
+            </div>
+        </div>
+    </section>
     <section id="experience">
         <p class="section__text__p1">Explore My</p>
-        <h1 class="title">Experience</h1>
+        <h1 class="title">Skills</h1>
         <div class="experience-details-container">
             <div class="about-containers">
                 <div class="details-container">
@@ -434,6 +469,26 @@
         <h1 class="title">Certifications</h1>
         <div class="certifications-container">
             <div class="certification">
+                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
+                <h2>Climate Data, Hydrological Modelling &amp; Early Warning Systems</h2>
+                <p>PERIPERI U &amp; AUDA-NEPAD Water Centres of Excellence &middot; Oct 2026</p>
+            </div>
+            <div class="certification">
+                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
+                <h2>Project Manager Training: International Charter Space &amp; Major Disasters</h2>
+                <p>ESA / UAEFSA &middot; Aug 2026</p>
+            </div>
+            <div class="certification">
+                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
+                <h2>GIS Data Science &amp; Flood Modelling</h2>
+                <p>NADMO &amp; Ghana Statistical Service</p>
+            </div>
+            <div class="certification">
+                <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="" class="certification-img" />
+                <h2>AI for Developers I &amp; II</h2>
+                <p>ALX Africa &middot; 2025</p>
+            </div>
+            <div class="certification">
                 <a href="./assets/86-prodev-backend-certificate-hamza-sufian.png" download>
                     <img loading="lazy" decoding="async" src="./assets/checkmark.png" alt="Backend Development Certificate" class="certification-img" />
                 </a>
@@ -517,7 +572,7 @@
         <div class="contact-info-upper-container">
             <div class="contact-info-container">
                 <img loading="lazy" decoding="async" src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
-                <p><a href="mailto:hamzasufian2014@gmail.com">hamzasufian2014@gmail.com</a></p>
+                <p><a href="mailto:hamzasufian2014@gmail.com">hamzasufian2014@gmail.com</a><br /><a href="mailto:hsufiian@yahoo.com">hsufiian@yahoo.com</a></p>
             </div>
             <div class="contact-info-container">
                 <img loading="lazy" decoding="async" src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon" />
@@ -530,7 +585,8 @@
             <div class="nav-links-container">
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#work-history">Work</a></li>
+                <li><a href="#experience">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
